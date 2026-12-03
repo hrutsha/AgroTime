@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f2">
+  <title>{% if mode == 'signup' %}Create account{% else %}Sign in{% endif %} · AgroTime</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth-body">
+  <main class="auth-layout">
+    <section class="auth-story">
+      <a class="brand auth-brand" href="/">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M26.5 5.5C17.2 5.5 8 8.7 8 18.2c0 4.2 2.7 7.1 6.4 7.1 8.3 0 12.1-9.5 12.1-19.8Z" fill="currentColor"/><path d="M5.5 27c3.8-7 9.1-11.8 16.1-15.4" stroke="#f6f8f2" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span class="brand-name">Agro<span>Time</span></span>
+      </a>
+      <div class="auth-story-copy">
+        <p class="eyebrow">SMART AGRICULTURE · TIME-SERIES DATA</p>
+        <h1>Every reading,<br><span>a clearer picture.</span></h1>
+        <p>Store farm sensor readings over time and find them again whenever you need them.</p>
+      </div>
+      <div class="auth-story-bottom"><span class="story-mark">✳</span><span>DBMS COURSE PROJECT<br><strong>Time-series storage for smart agriculture</strong></span></div>
+      <span class="auth-orbit orbit-one"></span><span class="auth-orbit orbit-two"></span>
+    </section>
+
+    <section class="auth-panel-wrap">
+      <div class="auth-panel">
+        <a class="back-home" href="/">← AgroTime</a>
+        <p class="section-kicker">{% if mode == 'signup' %}GET STARTED{% else %}WELCOME BACK{% endif %}</p>
+        <h2>{% if mode == 'signup' %}Create your account{% else %}Sign in{% endif %}</h2>
+        <p class="auth-description">{% if mode == 'signup' %}Create an account to enter and view your farm data.{% else %}Sign in to access your saved farm readings.{% endif %}</p>
+        {% for category, message in get_flashed_messages(with_categories=true) %}
+          <div class="auth-success" role="status">{{ message }}</div>
+        {% endfor %}
+        {% if error %}<div class="auth-error" role="alert">{{ error }}</div>{% endif %}
+        <form class="auth-form" method="post" action="{% if mode == 'signup' %}{{ url_for('signup') }}{% else %}{{ url_for('signin') }}{% endif %}">
+          {% if mode == 'signup' %}
+          <label class="field">Your name<input type="text" name="full_name" autocomplete="name" maxlength="100" placeholder="e.g. Rahim Uddin" required></label>
+          <label class="field">Farm name<input type="text" name="farm_name" autocomplete="organization" maxlength="100" placeholder="e.g. Green Valley Farm" required></label>
+          {% endif %}
+          <label class="field">Email address<input type="email" name="email" autocomplete="email" maxlength="254" placeholder="name@example.com" required></label>
+          <label class="field">Password<input type="password" name="password" autocomplete="{% if mode == 'signup' %}new-password{% else %}current-password{% endif %}" minlength="8" placeholder="At least 8 characters" required></label>
+          {% if mode == 'signup' %}
+          <label class="field">Confirm password<input type="password" name="confirm_password" autocomplete="new-password" minlength="8" placeholder="Enter the same password again" required></label>
+          {% endif %}
+          <button class="button button-primary auth-submit" type="submit">{% if mode == 'signup' %}Create account{% else %}Sign in <span aria-hidden="true">→</span>{% endif %}</button>
+        </form>
+        <p class="auth-switch">{% if mode == 'signup' %}Already have an account? <a href="{{ url_for('signin') }}">Sign in</a>{% else %}New to AgroTime? <a href="{{ url_for('signup') }}">Create an account</a>{% endif %}</p>
+        <p class="auth-privacy">Your password is stored as a hash.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

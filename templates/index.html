@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f2">
+  <title>Your readings · AgroTime</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/home" aria-label="AgroTime home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M26.5 5.5C17.2 5.5 8 8.7 8 18.2c0 4.2 2.7 7.1 6.4 7.1 8.3 0 12.1-9.5 12.1-19.8Z" fill="currentColor"/><path d="M5.5 27c3.8-7 9.1-11.8 16.1-15.4" stroke="#f6f8f2" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span class="brand-name">Agro<span>Time</span></span>
+      </a>
+      <div class="topbar-meta"><span class="topbar-user">{{ user_name }}</span><form action="{{ url_for('signout') }}" method="post"><button class="text-button" type="submit">Sign out</button></form></div>
+    </header>
+
+    <main class="history-main">
+      <section class="history-intro">
+        <div>
+          <p class="eyebrow">{{ farm_name }} <span>·</span> SAVED RECORDS</p>
+          <h1>Your entered<br><span>readings</span></h1>
+          <p class="welcome-copy">Only readings entered for this farm account appear here.</p>
+        </div>
+        <div class="history-actions">
+          <a class="history-back" href="{{ url_for('home') }}">← Choose an option</a>
+          <a class="button button-primary history-add" href="{{ url_for('reading_input') }}">Enter data <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <div class="page-message" id="pageMessage" role="status" hidden></div>
+      <section class="panel readings-panel history-table-panel">
+        <div class="panel-heading readings-heading">
+          <div><p class="section-kicker">DATABASE RECORDS</p><h2>Reading history</h2></div>
+          <form class="filter-form" id="filterForm">
+            <label>From <input type="date" id="fromDate"></label>
+            <label>To <input type="date" id="toDate"></label>
+            <button class="button button-light" type="submit">Filter dates <span aria-hidden="true">→</span></button>
+          </form>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Date and time</th><th>Temperature</th><th>Air humidity</th><th>Soil moisture</th><th>Rainfall</th></tr></thead>
+            <tbody id="readingsBody"><tr><td colspan="5" class="empty-cell">Loading readings…</td></tr></tbody>
+          </table>
+        </div>
+        <div class="table-footer"><span id="tableCount">Loading readings…</span><span>Only data entered for this farm account</span></div>
+      </section>
+    </main>
+    <footer class="footer"><span class="brand-name footer-brand">Agro<span>Time</span></span><span>Smart agriculture time-series storage · DBMS Project</span><span>Use the button above to enter a reading</span></footer>
+  </div>
+</body>
+</html>

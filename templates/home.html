@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f2">
+  <title>Choose an action · AgroTime</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/home" aria-label="AgroTime home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M26.5 5.5C17.2 5.5 8 8.7 8 18.2c0 4.2 2.7 7.1 6.4 7.1 8.3 0 12.1-9.5 12.1-19.8Z" fill="currentColor"/><path d="M5.5 27c3.8-7 9.1-11.8 16.1-15.4" stroke="#f6f8f2" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span class="brand-name">Agro<span>Time</span></span>
+      </a>
+      <div class="topbar-meta"><span class="topbar-user">{{ user_name }}</span><form action="{{ url_for('signout') }}" method="post"><button class="text-button" type="submit">Sign out</button></form></div>
+    </header>
+
+    <main class="home-main">
+      <section class="home-welcome">
+        <p class="eyebrow">AGROTIME WORKSPACE</p>
+        <h1>Welcome to <span>{{ farm_name }}</span></h1>
+        <p>What would you like to do?</p>
+      </section>
+      <section class="action-grid" aria-label="Choose a project action">
+        <a class="action-card action-input" href="{{ url_for('reading_input') }}">
+          <span class="action-icon icon-input" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 6v20M6 16h20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="1.5"/></svg></span>
+          <span class="action-kicker">NEW RECORD</span>
+          <strong>Enter data</strong>
+          <span class="action-description">Add a sensor reading to your farm's database.</span>
+          <span class="action-link">Open input form <span aria-hidden="true">↗</span></span>
+          <span class="action-watermark" aria-hidden="true">01</span>
+        </a>
+        <a class="action-card action-view" href="{{ url_for('readings_page') }}">
+          <span class="action-icon icon-view" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M4 25V7m0 18h24M8 21l6-7 5 4 8-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="8" r="2" fill="currentColor"/></svg></span>
+          <span class="action-kicker">SAVED RECORDS</span>
+          <strong>View all data</strong>
+          <span class="action-description">Browse the readings entered for your farm.</span>
+          <span class="action-link">Open data table <span aria-hidden="true">↗</span></span>
+          <span class="action-watermark" aria-hidden="true">02</span>
+        </a>
+      </section>
+      <div class="home-footnote"><span class="footnote-leaf">✳</span><span>You can enter readings manually; no physical sensor is required for the demo.</span></div>
+    </main>
+    <footer class="footer"><span class="brand-name footer-brand">Agro<span>Time</span></span><span>Smart agriculture time-series storage · DBMS Project</span><span>Data is stored in your database</span></footer>
+  </div>
+</body>
+</html>

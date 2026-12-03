@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f2">
+  <title>Enter data · AgroTime</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='input.js') }}" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M26.5 5.5C17.2 5.5 8 8.7 8 18.2c0 4.2 2.7 7.1 6.4 7.1 8.3 0 12.1-9.5 12.1-19.8Z" fill="currentColor"/><path d="M5.5 27c3.8-7 9.1-11.8 16.1-15.4" stroke="#f6f8f2" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span class="brand-name">Agro<span>Time</span></span>
+      </a>
+      <div class="topbar-meta"><span class="topbar-user">{{ user_name }}</span><form action="{{ url_for('signout') }}" method="post"><button class="text-button" type="submit">Sign out</button></form></div>
+    </header>
+    <main class="input-main">
+      <div class="page-title-row"><div><p class="eyebrow">NEW OBSERVATION · {{ farm_name }}</p><h1>Enter <span>data</span></h1><p class="welcome-copy">Enter a measurement and save it to your farm's MySQL database with its date and time.</p></div><a class="button button-light" href="{{ url_for('readings_page') }}">View all data <span aria-hidden="true">↗</span></a></div>
+      <section class="input-layout">
+        <aside class="input-side-note">
+          <div class="side-note-art"><span class="art-sun"></span><span class="art-field field-a"></span><span class="art-field field-b"></span><span class="art-field field-c"></span><span class="art-stem"></span><span class="art-leaf leaf-a"></span><span class="art-leaf leaf-b"></span></div>
+          <p class="section-kicker">HOW READINGS ARE STORED</p>
+          <h2>One time,<br>one record.</h2>
+          <p>Each reading stores a date, time, and the air and soil measurements for your farm. Duplicate readings for the same time are rejected.</p>
+          <div class="input-side-meta"><span>SQL TABLE</span><strong>sensor_reading</strong></div>
+        </aside>
+        <form class="panel entry-form input-form" id="readingForm">
+          <div class="form-heading"><div><p class="section-kicker">MANUAL ENTRY</p><h3>Sensor reading</h3></div><span class="form-badge">● NEW RECORD</span></div>
+          <div class="form-grid">
+            <label class="field field-wide">Date and time<input type="datetime-local" id="recordedAt" required></label>
+            <label class="field">Temperature (°C)<input type="number" id="inputTemperature" min="-50" max="80" step="0.1" placeholder="e.g. 28.5" required></label>
+            <label class="field">Air humidity (%)<input type="number" id="inputHumidity" min="0" max="100" step="0.1" placeholder="e.g. 64" required></label>
+            <label class="field">Soil moisture (%)<input type="number" id="inputSoil" min="0" max="100" step="0.1" placeholder="e.g. 42" required></label>
+            <label class="field">Rainfall (mm)<input type="number" id="inputRain" min="0" max="1000" step="0.1" placeholder="e.g. 0" value="0" required></label>
+          </div>
+          <div class="form-bottom"><p id="formMessage" class="form-message" role="status"></p><button class="button button-primary" type="submit">Save reading <span aria-hidden="true">↗</span></button></div>
+          <div class="save-success" id="saveSuccess" hidden>Reading saved. <a href="{{ url_for('readings_page') }}">View your data →</a></div>
+        </form>
+      </section>
+    </main>
+    <footer class="footer"><span class="brand-name footer-brand">Agro<span>Time</span></span><span>Smart agriculture time-series storage · DBMS Project</span><span>Manual or demo readings</span></footer>
+  </div>
+</body>
+</html>

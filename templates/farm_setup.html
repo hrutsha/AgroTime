@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f2">
+  <title>Farm name · AgroTime</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth-body">
+  <main class="auth-layout">
+    <section class="auth-story">
+      <a class="brand auth-brand" href="/home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M26.5 5.5C17.2 5.5 8 8.7 8 18.2c0 4.2 2.7 7.1 6.4 7.1 8.3 0 12.1-9.5 12.1-19.8Z" fill="currentColor"/><path d="M5.5 27c3.8-7 9.1-11.8 16.1-15.4" stroke="#f6f8f2" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span class="brand-name">Agro<span>Time</span></span>
+      </a>
+      <div class="auth-story-copy"><p class="eyebrow">ONE MORE STEP</p><h1>Tell us about<br><span>your farm.</span></h1><p>Your farm name keeps its readings together.</p></div>
+      <div class="auth-story-bottom"><span class="story-mark">✳</span><span>TIME-SERIES STORAGE<br><strong>Smart agriculture DBMS project</strong></span></div>
+      <span class="auth-orbit orbit-one"></span><span class="auth-orbit orbit-two"></span>
+    </section>
+    <section class="auth-panel-wrap">
+      <div class="auth-panel">
+        <form class="setup-signout" action="{{ url_for('signout') }}" method="post"><button class="back-home" type="submit">← Sign out</button></form>
+        <p class="section-kicker">Welcome, {{ user_name }}</p>
+        <h2>Set your farm name</h2>
+        <p class="auth-description">This account was created before farm names were added. Enter the name once to continue.</p>
+        {% if error %}<div class="auth-error" role="alert">{{ error }}</div>{% endif %}
+        <form class="auth-form" method="post" action="{{ url_for('farm_setup') }}">
+          <label class="field">Farm name<input type="text" name="farm_name" autocomplete="organization" maxlength="100" placeholder="e.g. Green Valley Farm" required></label>
+          <button class="button button-primary auth-submit" type="submit">Save farm <span aria-hidden="true">→</span></button>
+        </form>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
