@@ -1,13 +1,10 @@
--- AgroTime database schema
--- Run this file in MySQL Workbench (or another MySQL client).
-
 CREATE DATABASE IF NOT EXISTS agrotime
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 
 USE agrotime;
 
--- Login accounts. Passwords are stored as hashes, never as plain text.
+-- Login accounts.
 CREATE TABLE IF NOT EXISTS app_user (
     user_id INT AUTO_INCREMENT PRIMARY KEY,
     full_name VARCHAR(100) NOT NULL,
@@ -17,7 +14,7 @@ CREATE TABLE IF NOT EXISTS app_user (
     UNIQUE KEY uq_app_user_email (email)
 ) ENGINE=InnoDB;
 
--- One row for each farm or demonstration site.
+
 CREATE TABLE IF NOT EXISTS farm_site (
     site_id INT AUTO_INCREMENT PRIMARY KEY,
     site_name VARCHAR(100) NOT NULL,
@@ -26,7 +23,6 @@ CREATE TABLE IF NOT EXISTS farm_site (
     UNIQUE KEY uq_farm_site_name (site_name)
 ) ENGINE=InnoDB;
 
--- A site can have multiple sensor stations.
 CREATE TABLE IF NOT EXISTS sensor_station (
     station_id INT AUTO_INCREMENT PRIMARY KEY,
     site_id INT NOT NULL,
@@ -39,8 +35,6 @@ CREATE TABLE IF NOT EXISTS sensor_station (
         ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
--- Connect each signed-in farm account to its own sensor station(s).
--- Seed/demo stations are not mapped to accounts and therefore stay private from the user dashboard.
 CREATE TABLE IF NOT EXISTS user_station (
     user_id INT NOT NULL,
     station_id INT NOT NULL,
@@ -54,7 +48,6 @@ CREATE TABLE IF NOT EXISTS user_station (
         ON UPDATE CASCADE ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- Each row stores one station's measurements at one point in time.
 CREATE TABLE IF NOT EXISTS sensor_reading (
     reading_id BIGINT AUTO_INCREMENT PRIMARY KEY,
     station_id INT NOT NULL,
@@ -71,7 +64,6 @@ CREATE TABLE IF NOT EXISTS sensor_reading (
         ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
--- A reusable daily summary for reports and charts.
 CREATE OR REPLACE VIEW v_daily_station_summary AS
 SELECT
     s.station_id,
